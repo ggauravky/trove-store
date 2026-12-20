@@ -169,6 +169,15 @@ export function Header() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
+
   return (
     <header className="sticky top-0 z-30 border-b border-[#E5E7EB] bg-white/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -226,6 +235,7 @@ export function Header() {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-menu"
             className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-[#14171A] hover:bg-[#F4F5F7] md:hidden"
           >
             {mobileMenuOpen ? (
@@ -238,7 +248,10 @@ export function Header() {
       </div>
 
       {mobileMenuOpen && (
-        <div className="border-t border-[#E5E7EB] bg-white px-4 pb-4 pt-3 md:hidden">
+        <div
+          id="mobile-menu"
+          className="border-t border-[#E5E7EB] bg-white px-4 pb-4 pt-3 md:hidden"
+        >
           <Suspense fallback={<SearchBarFallback />}>
             <SearchBarField onNavigate={() => setMobileMenuOpen(false)} />
           </Suspense>

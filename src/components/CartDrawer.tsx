@@ -34,7 +34,14 @@ export function CartDrawer() {
 
   const totals = hydrated ? getTotals() : null;
   const progress = totals
-    ? Math.min(100, (totals.subtotal / FREE_SHIPPING_THRESHOLD) * 100)
+    ? Math.min(
+        100,
+        Math.max(
+          0,
+          ((totals.subtotal - totals.discount) / FREE_SHIPPING_THRESHOLD) *
+            100,
+        ),
+      )
     : 0;
 
   return (
@@ -177,8 +184,9 @@ export function CartDrawer() {
                         <button
                           type="button"
                           onClick={() => updateQuantity(item.key, item.quantity + 1)}
+                          disabled={item.quantity >= item.product.stock}
                           aria-label={`Increase quantity of ${item.product.name}`}
-                          className="cursor-pointer p-1.5 text-[#14171A] hover:bg-[#F4F5F7]"
+                          className="cursor-pointer p-1.5 text-[#14171A] hover:bg-[#F4F5F7] disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           <Plus className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
                         </button>
