@@ -32,6 +32,18 @@ export function ProductCard({ product }: ProductCardProps) {
   const isOnSale =
     typeof product.originalPrice === "number" &&
     product.originalPrice > product.price;
+  const discountPercent =
+    isOnSale && product.originalPrice
+      ? Math.round(
+          ((product.originalPrice - product.price) / product.originalPrice) *
+            100,
+        )
+      : 0;
+  const variantSummary = product.variants?.length
+    ? product.variants[0].options.length > 1
+      ? `${product.variants[0].options.length} ${product.variants[0].name.toLowerCase()} options`
+      : null
+    : null;
 
   function handleQuickAdd() {
     const defaultVariant = getDefaultVariant(product);
@@ -70,8 +82,8 @@ export function ProductCard({ product }: ProductCardProps) {
         </Link>
 
         {isOnSale && (
-          <span className="absolute left-3 top-3 rounded-full bg-[#B91C1C] px-2.5 py-0.5 text-[11px] font-medium text-white">
-            Sale
+          <span className="absolute left-3 top-3 rounded-full bg-[#B91C1C] px-2.5 py-0.5 text-[11px] font-medium tabular-nums text-white">
+            -{discountPercent}%
           </span>
         )}
 
@@ -98,7 +110,9 @@ export function ProductCard({ product }: ProductCardProps) {
 
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className="text-xs text-[#5B6470]">{product.category}</p>
+          <p className="truncate text-xs text-[#5B6470]">
+            {variantSummary ? `${product.category} / ${variantSummary}` : product.category}
+          </p>
           <Link
             href={`/product/${product.id}`}
             className="mt-0.5 block truncate text-sm font-medium text-[#14171A] hover:text-[#0047AB]"

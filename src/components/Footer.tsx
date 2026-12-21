@@ -108,8 +108,27 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[#E5E7EB] pt-6 text-xs text-[#5B6470] sm:flex-row sm:items-center">
-          <p>© 2026 Trove. All rights reserved.</p>
-          <p>Client-side demo storefront. No real charges are processed.</p>
+          <p>
+            © 2026 Trove. Built by{" "}
+            <Link
+              href="/about#developer"
+              className="font-medium text-[#14171A] hover:text-[#0047AB]"
+            >
+              Gaurav Kumar Yadav
+            </Link>
+            .
+          </p>
+          <div className="flex items-center gap-4">
+            <a
+              href="https://github.com/ggauravky/trove-store"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#14171A]"
+            >
+              Source
+            </a>
+            <span>Client-side demo storefront</span>
+          </div>
         </div>
       </div>
     </footer>

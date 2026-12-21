@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Check, Heart, Minus, Plus } from "lucide-react";
+import { Check, Heart, Minus, Plus, RotateCcw, Tag, Truck } from "lucide-react";
 import { StarRating } from "@/components/StarRating";
 import { useCartStore } from "@/store/cartStore";
 import { useToastStore } from "@/store/toastStore";
@@ -250,6 +250,21 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
               aria-hidden="true"
             />
           </button>
+        </div>
+
+        <div className="mt-5 grid grid-cols-1 gap-2.5 text-xs text-[#5B6470] sm:grid-cols-3">
+          <div className="flex items-center gap-2">
+            <Truck className="h-3.5 w-3.5 shrink-0 text-[#0047AB]" strokeWidth={1.75} aria-hidden="true" />
+            <span>Free shipping over $150</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <RotateCcw className="h-3.5 w-3.5 shrink-0 text-[#0047AB]" strokeWidth={1.75} aria-hidden="true" />
+            <span>30-day returns</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Tag className="h-3.5 w-3.5 shrink-0 text-[#0047AB]" strokeWidth={1.75} aria-hidden="true" />
+            <span>Code SAVE10 at cart</span>
+          </div>
         </div>
 
         {product.highlights && product.highlights.length > 0 && (

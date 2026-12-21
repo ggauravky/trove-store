@@ -165,12 +165,20 @@ export function CheckoutContent() {
             <p className="mt-1 text-sm text-[#5B6470]">
               Add products to your cart before placing a demo order.
             </p>
-            <Link
-              href="/"
-              className="mt-5 inline-block rounded-md bg-[#14171A] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#272C32]"
-            >
-              Browse products
-            </Link>
+            <div className="mt-5 flex flex-wrap justify-center gap-3">
+              <Link
+                href="/"
+                className="rounded-md bg-[#14171A] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#272C32]"
+              >
+                Browse products
+              </Link>
+              <Link
+                href="/wishlist"
+                className="rounded-md border border-[#E5E7EB] bg-white px-5 py-2.5 text-sm font-medium text-[#14171A] hover:bg-[#F4F5F7]"
+              >
+                View wishlist
+              </Link>
+            </div>
           </div>
         </section>
       ) : (

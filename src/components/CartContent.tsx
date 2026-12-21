@@ -230,7 +230,10 @@ export function CartContent() {
               htmlFor="promo-code"
               className="block text-xs font-medium text-[#14171A]"
             >
-              Promo code
+              Promo code{" "}
+              <span className="font-normal text-[#5B6470]">
+                (SAVE10 or WELCOME15)
+              </span>
             </label>
             <div className="mt-1.5 flex gap-2">
               <input

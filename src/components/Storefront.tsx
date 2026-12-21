@@ -4,7 +4,13 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { SlidersHorizontal, X } from "lucide-react";
+import {
+  RotateCcw,
+  ShieldCheck,
+  SlidersHorizontal,
+  Truck,
+  X,
+} from "lucide-react";
 import { ProductCard } from "@/components/ProductCard";
 import { Sidebar } from "@/components/Sidebar";
 import { products } from "@/data/products";
@@ -19,12 +25,37 @@ import {
 } from "@/utils/filters";
 import { formatPrice } from "@/utils/format";
 
+const CATEGORY_SHOWCASE = [
+  {
+    category: "Electronics" as const,
+    summary: "Audio, watches, cameras, and phones",
+    image: "/images/wireless-headphones.jpg",
+    count: products.filter((p) => p.category === "Electronics").length,
+  },
+  {
+    category: "Clothing" as const,
+    summary: "Footwear, eyewear, and cotton staples",
+    image: "/images/running-shoes.jpg",
+    count: products.filter((p) => p.category === "Clothing").length,
+  },
+  {
+    category: "Home" as const,
+    summary: "Lighting, drinkware, and daily bags",
+    image: "/images/desk-lamp.jpg",
+    count: products.filter((p) => p.category === "Home").length,
+  },
+];
+
 export function Storefront() {
   const searchParams = useSearchParams();
   const filters = parseFilters(searchParams);
   const filteredProducts = filterProducts(products, filters);
   const activeFilterCount = countActiveFilters(filters);
+
   const featuredProduct = products.find((p) => p.featured) ?? products[0];
+  const heroAudio =
+    products.find((p) => p.id === "wireless-headphones") ?? products[1];
+  const heroLamp = products.find((p) => p.id === "desk-lamp") ?? products[2];
 
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
@@ -63,58 +94,143 @@ export function Storefront() {
 
   function handleResetFilters() {
     updateUrlFilters(
-      { search: "", category: "All", maxPrice: null, sort: "featured", onSale: false },
+      {
+        search: "",
+        category: "All",
+        maxPrice: null,
+        sort: "featured",
+        onSale: false,
+      },
       "push",
     );
   }
 
-  const showHero = activeFilterCount === 0 && filters.sort === "featured";
+  const showEditorial = activeFilterCount === 0 && filters.sort === "featured";
 
   return (
-    <div className="space-y-10">
-      {showHero && featuredProduct && (
-        <section className="grid grid-cols-1 items-center gap-8 rounded-lg bg-[#F4F5F7] px-6 py-8 sm:px-10 md:grid-cols-2 md:py-10">
-          <div className="max-w-lg">
-            <h1 className="text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-[#14171A] sm:text-4xl lg:text-5xl">
-              Everyday tech and carry
-            </h1>
-            <p className="mt-3 max-w-[44ch] text-sm leading-relaxed text-[#5B6470] sm:text-base">
-              Twelve essentials across electronics, clothing, and home — picked
-              for clean build and daily use.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-4">
+    <div className="space-y-12">
+      {showEditorial && featuredProduct && (
+        <>
+          <section className="grid grid-cols-1 items-center gap-8 border-b border-[#E5E7EB] pb-10 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-5">
+              <h1 className="text-4xl font-bold leading-[1.06] tracking-[-0.035em] text-[#14171A] sm:text-5xl">
+                Everyday tech, apparel, and carry.
+              </h1>
+              <p className="mt-4 max-w-[42ch] text-sm leading-relaxed text-[#5B6470] sm:text-base">
+                Twelve essentials chosen for solid materials, quiet proportions,
+                and daily reliability.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-4">
+                <Link
+                  href={`/product/${featuredProduct.id}`}
+                  className="inline-flex items-center justify-center rounded-md bg-[#14171A] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#272C32] active:scale-[0.98]"
+                >
+                  Shop {featuredProduct.name}
+                </Link>
+                <a
+                  href="#catalog"
+                  className="text-sm font-medium text-[#0047AB] underline-offset-4 hover:underline"
+                >
+                  Browse catalog
+                </a>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:col-span-7">
               <Link
                 href={`/product/${featuredProduct.id}`}
-                className="inline-flex items-center justify-center rounded-md bg-[#14171A] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#272C32]"
+                className="group col-span-2 flex flex-col justify-between rounded-lg bg-[#F4F5F7] p-5 sm:p-7"
               >
-                Shop {featuredProduct.name}
+                <div className="flex flex-1 items-center justify-center py-2">
+                  <Image
+                    src={featuredProduct.image}
+                    alt={featuredProduct.name}
+                    width={360}
+                    height={360}
+                    priority
+                    className="h-52 w-auto object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.03] sm:h-64"
+                  />
+                </div>
+                <div className="mt-3 flex items-baseline justify-between gap-2 text-sm">
+                  <span className="font-medium text-[#14171A] group-hover:text-[#0047AB]">
+                    {featuredProduct.name}
+                  </span>
+                  <span className="font-semibold tabular-nums text-[#14171A]">
+                    {formatPrice(featuredProduct.price)}
+                  </span>
+                </div>
               </Link>
-              <a
-                href="#catalog"
-                className="text-sm font-medium text-[#0047AB] underline-offset-4 hover:underline"
-              >
-                Browse all
-              </a>
-            </div>
-          </div>
 
-          <Link
-            href={`/product/${featuredProduct.id}`}
-            className="flex items-center justify-center md:justify-end"
-          >
-            <Image
-              src={featuredProduct.image}
-              alt={featuredProduct.name}
-              width={320}
-              height={320}
-              priority
-              className="h-56 w-auto object-contain mix-blend-multiply sm:h-64 md:h-72"
-            />
-          </Link>
-        </section>
+              <div className="flex flex-col gap-3 sm:gap-4">
+                {[heroAudio, heroLamp].map((item) => (
+                  <Link
+                    key={item.id}
+                    href={`/product/${item.id}`}
+                    className="group flex flex-1 flex-col justify-between rounded-lg bg-[#F4F5F7] p-3.5 sm:p-4"
+                  >
+                    <div className="flex flex-1 items-center justify-center">
+                      <Image
+                        src={item.image}
+                        alt={item.name}
+                        width={180}
+                        height={180}
+                        className="h-24 w-auto object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.05] sm:h-28"
+                      />
+                    </div>
+                    <p className="mt-2 truncate text-xs font-medium text-[#14171A] group-hover:text-[#0047AB]">
+                      {item.name}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section aria-label="Browse by category">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {CATEGORY_SHOWCASE.map((entry) => (
+                <button
+                  key={entry.category}
+                  type="button"
+                  onClick={() => {
+                    handleCategoryChange(entry.category);
+                    document
+                      .getElementById("catalog")
+                      ?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                  className="group flex cursor-pointer items-center justify-between gap-4 rounded-lg bg-[#F4F5F7] p-4 text-left transition-colors hover:bg-[#ECEEF2]"
+                >
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-[#14171A] group-hover:text-[#0047AB]">
+                      {entry.category}
+                    </p>
+                    <p className="mt-0.5 text-xs text-[#5B6470]">
+                      {entry.summary}
+                    </p>
+                    <p className="mt-2 text-xs font-medium tabular-nums text-[#14171A]">
+                      {entry.count} items
+                    </p>
+                  </div>
+                  <div className="h-16 w-16 shrink-0 rounded-md bg-white/80 p-1.5">
+                    <Image
+                      src={entry.image}
+                      alt={entry.category}
+                      width={64}
+                      height={64}
+                      className="h-full w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                </button>
+              ))}
+            </div>
+          </section>
+        </>
       )}
 
-      <div id="catalog" className="flex flex-col gap-8 lg:flex-row lg:items-start">
+      <div
+        id="catalog"
+        className="flex flex-col gap-8 lg:flex-row lg:items-start"
+      >
         <aside className="hidden w-60 shrink-0 lg:sticky lg:top-24 lg:block">
           <Sidebar
             filters={filters}
@@ -126,7 +242,7 @@ export function Storefront() {
           />
         </aside>
 
-        <section className="flex-1 min-w-0">
+        <section className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] pb-4">
             <div className="flex items-center gap-3">
               <button
@@ -254,6 +370,61 @@ export function Storefront() {
           )}
         </section>
       </div>
+
+      {showEditorial && (
+        <section
+          aria-label="Store commitments"
+          className="grid grid-cols-1 gap-6 border-t border-[#E5E7EB] pt-10 sm:grid-cols-3"
+        >
+          <div className="flex items-start gap-3">
+            <Truck
+              className="mt-0.5 h-5 w-5 shrink-0 text-[#0047AB]"
+              strokeWidth={1.6}
+              aria-hidden="true"
+            />
+            <div>
+              <p className="text-sm font-semibold text-[#14171A]">
+                Free shipping over $150
+              </p>
+              <p className="mt-0.5 text-xs leading-relaxed text-[#5B6470]">
+                Flat $12 shipping below the threshold, updated live in your cart.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3">
+            <RotateCcw
+              className="mt-0.5 h-5 w-5 shrink-0 text-[#0047AB]"
+              strokeWidth={1.6}
+              aria-hidden="true"
+            />
+            <div>
+              <p className="text-sm font-semibold text-[#14171A]">
+                Easy 30-day returns
+              </p>
+              <p className="mt-0.5 text-xs leading-relaxed text-[#5B6470]">
+                Simple exchanges and returns across sizes, colors, and finishes.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3">
+            <ShieldCheck
+              className="mt-0.5 h-5 w-5 shrink-0 text-[#0047AB]"
+              strokeWidth={1.6}
+              aria-hidden="true"
+            />
+            <div>
+              <p className="text-sm font-semibold text-[#14171A]">
+                Persistent local demo
+              </p>
+              <p className="mt-0.5 text-xs leading-relaxed text-[#5B6470]">
+                Cart, wishlist, and demo orders stay saved right in your browser.
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
 
       {mobileFiltersOpen && (
         <div
